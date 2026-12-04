@@ -1,0 +1,111 @@
+schema: fc.vocab.v2
+
+actions:
+  - Tick
+  - Allocate
+  - Submit
+  - Complete
+  - Cancel
+  - Learn
+  - Quiesce
+  - Deliver
+  - Lose
+  - Dup
+  - Release
+  - Timeout
+  - Fence
+  - Finish
+  - Recycle
+
+phase5_actions:
+  - Admit
+  - Reject
+  - FalseComplete
+  - Read
+
+events:
+  - allocate
+  - submit
+  - complete
+  - cancel_req
+  - cancel_ack
+  - learn
+  - drain_send
+  - drain_ack
+  - ack_lost
+  - ack_dup
+  - hold
+  - timeout
+  - quarantine
+  - fence
+  - release
+  - recycle
+  - tick
+
+fields:
+  - seq
+  - t
+  - event
+  - req_id
+  - page_range
+  - generation
+  - op_id
+  - writer_id
+  - status
+  - justification
+  - evidence
+  - deadline
+  - expected_writers
+  - expected_length
+  - actual_length
+
+page_states:
+  - FREE
+  - ALLOCATED
+  - HELD
+  - QUARANTINED
+
+request_states:
+  - IDLE
+  - ACTIVE
+  - CANCELLED
+  - DONE
+
+op_states:
+  - POSTED
+  - DONE
+  - KILLED
+
+policies:
+  - P0
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - PO
+
+env_classes:
+  - BOUNDED
+  - RETRYING
+  - UNBOUNDED
+
+justifications:
+  - drain
+  - reset
+  - timeout
+  - oracle
+  - immediate
+  - normal
+
+evidence:
+  - none
+  - drain_confirmed
+  - reset_confirmed
+
+deliver_statuses:
+  - counted
+  - rejected_stale
+  - rejected_unexpected
+  - rejected_duplicate
+  - rejected_released
